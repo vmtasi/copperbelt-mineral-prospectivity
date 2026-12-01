@@ -2,7 +2,11 @@
 
 Code and outputs for Paper 1, *Rankings Transfer but Base Rates Do Not:
 Leave-One-Sector-Out Evaluation of a Prospectivity Model along the Central
-African Copperbelt* (manuscript in `paper_1/manuscript/`).
+African Copperbelt*.
+
+- Preprint (EarthArXiv): https://doi.org/10.31223/X59R62
+- Posterior samples (Zenodo): https://doi.org/10.5281/zenodo.24498271
+- Manuscript sources: `paper_1/manuscript/`
 
 ## The question
 
@@ -104,6 +108,15 @@ analysis command above regenerates it.
 
 The source products (USGS occurrence compilation, WGM2012 gravity, Africa
 surficial lithology) are not redistributed; see the manuscript for citations.
+
+## How to cite
+
+Tasi, V. M. (2026). *Rankings transfer but base rates do not: Leave-one-sector-out
+evaluation of a prospectivity model along the Central African Copperbelt*
+[Preprint]. EarthArXiv. https://doi.org/10.31223/X59R62
+
+If you use the posterior samples, please also cite the Zenodo archive
+(https://doi.org/10.5281/zenodo.24498271).
 
 ## Licences
 

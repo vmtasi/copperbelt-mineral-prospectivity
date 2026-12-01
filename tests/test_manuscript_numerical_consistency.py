@@ -119,12 +119,13 @@ def test_abstract_and_results_sentences_match_metrics():
     random_cv = pd.read_csv(METRICS / "a6_optimism_comparison.csv").iloc[0]
     a3 = pd.read_csv(METRICS / "a3_decomposition.csv").set_index("sector")
     expected = [
-        f"pooled ROC-AUC of {pooled.auc:.3f} (95\\% interval "
+        f"curve (ROC-AUC) of {pooled.auc:.3f} and sector values",
+        f"Pooled ROC-AUC was {pooled.auc:.3f} (95\\% interval "
         f"{pooled.auc_ci_lower:.3f}--{pooled.auc_ci_upper:.3f})",
         f"sector values of {sectors.auc.min():.3f}--{sectors.auc.max():.3f}",
         f"against {random_cv.auc:.3f} under random cross-validation",
-        f"mean predicted probability {sectors.loc['sector_1', 'mean_probability']:.3f} "
-        f"against an observed rate of {sectors.loc['sector_1', 'observed_rate']:.3f}",
+        f"mean predicted probability {sectors.loc['sector_1', 'mean_probability']:.3f}, "
+        f"observed rate {sectors.loc['sector_1', 'observed_rate']:.3f}",
         f"({sectors.loc['sector_4', 'mean_probability']:.3f} against "
         f"{sectors.loc['sector_4', 'observed_rate']:.3f})",
         f"(+{a3.loc[1, 'base_minus_transfer']:.3f} log-score units per cell)",
@@ -155,7 +156,8 @@ def test_decomposition_table_matches_metrics():
             for name in gaps
         ) + " \\\\"
         assert estimates in tex, estimates
-        assert estimates + ("$^{*}$" if sector == 1 else "") + " \\\\\n" + intervals in tex, intervals
+        note = "$^{\\mathrm{a}}$" if sector == 1 else ""  # table footnote a (journal style)
+        assert estimates + note + " \\\\\n" + intervals in tex, intervals
 
 
 def test_single_sector_skill_sentences_match_predictions():

@@ -1,4 +1,10 @@
-\documentclass[pdflatex,sn-basic]{sn-jnl}% Springer Nature template (Dec 2024), Basic author-year reference style
+% Springer Nature template (Dec 2024) with the APA reference style that Natural
+% Resources Research requires; the journal also asks for line numbers.
+\ifdefined\preprintmode
+\documentclass[pdflatex,sn-apa]{sn-jnl}
+\else
+\documentclass[pdflatex,sn-apa,lineno]{sn-jnl}
+\fi
 
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
@@ -9,6 +15,10 @@
 % sn-jnl's \orcid expects an Orcidlogo.eps that the template package does not
 % ship; show a linked "iD" label instead.
 \gdef\orcidlogo{\textsuperscript{\sffamily iD}\,}
+
+% APA 7 initials, as in the journal's examples: "Carranza, E. J. M." (the template
+% sets "E.J.M."; sn-apacite.bst is patched to write initials with this macro).
+\AtBeginDocument{\renewcommand{\BPBI}{.\ }}
 
 \begin{document}
 
@@ -28,10 +38,10 @@
 \affil[1]{\orgname{Independent researcher}}
 \else
 \author*[1]{\fnm{Van Mutundo} \sur{Tasi}\,\orcid{https://orcid.org/0009-0001-8512-6950}}\email{vanmutundo@gmail.com}
-\affil*[1]{\orgname{Independent researcher}, \orgaddress{\country{Kenya}}}
+\affil*[1]{\orgname{Independent researcher}, \orgaddress{\city{Nairobi}, \country{Kenya}}}
 \fi
 
-\abstract{Mineral prospectivity models are usually validated where they were trained but used to rank ground elsewhere. We evaluated how a Bayesian prospectivity model transfers between four contiguous sectors of the Central African Copperbelt, and why it fails. The model relates the presence of a compiled occurrence record in 1,872 nominal 5\,km cells (138 positive) to distance to faults, distance to lithological contacts and Bouguer gravity, with a complementary log-log link and cell-area offset. All analyses were pre-specified and all models fitted by Markov chain Monte Carlo. Trained on three sectors, the model ranked the cells of the fourth with a pooled ROC-AUC of 0.721 (95\% interval 0.687--0.755) and sector values of 0.727--0.834, against 0.781 under random cross-validation. Probabilities did not transfer: the south-eastern, Zambian sector was over-predicted (mean predicted probability 0.130 against an observed rate of 0.019) and the north-western sector under-predicted (0.081 against 0.130), under every model variant and partition. Oracle decompositions attribute most of the south-eastern loss to a base-rate shift that an intercept correction would remove (+0.098 log-score units per cell). Rescaling the slopes added little, and a locally refitted model helped marginally, and only in the sector that straddles the Zambia--Democratic Republic of the Congo border. Contact distance transferred, Bouguer gravity was informative only in the south-east, and the fault-distance association depended on uneven fault-line coverage; these predictor-level conclusions changed with the sector boundaries. Transferred models should be used for ranking, recalibrated before their probabilities are compared between areas, and validated on held-out regions reported separately.}
+\abstract{Mineral prospectivity models are usually validated where they were trained but used to rank ground elsewhere. We evaluated how a Bayesian prospectivity model transfers between four contiguous sectors of the Central African Copperbelt, and why it fails. The model relates the presence of a compiled occurrence record in 1,872 nominal 5\,km cells (138 positive) to distance to faults, distance to lithological contacts and Bouguer gravity, with a complementary log-log link and cell-area offset. Analyses were pre-specified and models fitted by Markov chain Monte Carlo. Trained on three sectors, the model ranked the cells of the fourth with a pooled area under the receiver operating characteristic curve (ROC-AUC) of 0.721 and sector values of 0.727--0.834, against 0.781 under random cross-validation. Probabilities did not transfer: the south-eastern, Zambian sector was over-predicted (mean predicted probability 0.130, observed rate 0.019) and the north-western sector under-predicted (0.081 against 0.130), under every model variant and partition. Oracle decompositions attribute most of the south-eastern loss to a base-rate shift that an intercept correction would remove (+0.098 log-score units per cell). Rescaling the slopes added little; a locally refitted model helped marginally, and only in the sector that straddles the Zambia--Democratic Republic of the Congo border. Contact distance transferred, Bouguer gravity was informative only in the south-east, and the fault-distance association depended on uneven fault-line coverage; these conclusions changed with the sector boundaries. Transferred models should be used for ranking, recalibrated before their probabilities are compared between areas, and validated on held-out regions reported separately.}
 
 \ifdefined\preprintmode
 \else
@@ -51,7 +61,7 @@
 
 Regional mineral prospectivity mapping combines geological, geochemical and geophysical evidence to rank ground by its association with known mineralization. Approaches range from knowledge-driven evidence integration \citep{BonhamCarter1994, Carranza2009} to weights of evidence \citep{BonhamCarter1989}, logistic regression and machine-learning classifiers \citep{Porwal2006, Carranza2015, Ford2019, Yousefi2021, Lawley2022}. Whatever the method, a data-driven model is trained where occurrences are known and is then used to rank ground where they are not. Its value therefore depends on transfer: whether relationships learned in explored districts still rank cells correctly, and still give meaningful probabilities, in districts the model has not seen.
 
-Standard validation does not measure this. Random cross-validation places neighbouring cells, which share covariates and occurrence histories, on both sides of the split. It therefore estimates interpolation within the sampled region rather than prediction into a new one \citep{Brenning2012, Roberts2017}. Spatial blocking reduces that optimism \citep{Valavi2019, Ploton2020}, and \citet{Airola2019} combined spatial and leave-pair-out cross-validation to obtain reliable ROC-AUC estimates for prospectivity classifiers. Random cross-validation remains appropriate for map accuracy within a probability-sampled region \citep{Wadoux2021}, so the right design depends on the prediction target. For a model meant to rank unexplored districts, that target is a region held out as a whole. Transfer learning between mineral belts has also been proposed as a way to improve prediction where training data are scarce \citep{Lauzon2024}.
+Standard validation does not measure this. Random cross-validation places neighbouring cells, which share covariates and occurrence histories, on both sides of the split. It therefore estimates interpolation within the sampled region rather than prediction into a new one \citep{Brenning2012, Roberts2017}. Spatial blocking reduces that optimism \citep{Valavi2019, Ploton2020}, and \citet{Airola2019} combined spatial and leave-pair-out cross-validation to obtain reliable estimates of the area under the receiver operating characteristic curve (ROC-AUC) for prospectivity classifiers. Random cross-validation remains appropriate for map accuracy within a probability-sampled region \citep{Wadoux2021}, so the right design depends on the prediction target. For a model meant to rank unexplored districts, that target is a region held out as a whole. Transfer learning between mineral belts has also been proposed as a way to improve prediction where training data are scarce \citep{Lauzon2024}.
 
 Three questions remain largely unanswered in prospectivity studies. First, does a model that ranks well in a held-out region also give calibrated probabilities there? Discrimination and calibration are distinct properties \citep{VanCalster2019}, but prospectivity models are usually summarized by ROC-AUC alone. Second, when transfer fails, is it because the overall frequency of occurrences differs between regions, because the strength of the relationships differs, or because the relationships themselves differ? Each cause implies a different remedy. Third, which individual predictors carry over, and are such conclusions stable when the regions are drawn differently?
 
@@ -70,12 +80,12 @@ All analyses, decision rules and the primary partition were fixed in a written s
 \subsection{Modelling frame}
 \label{sec:study_area}
 
-The study region is the Central African Copperbelt across the border between northern Zambia and the southern Democratic Republic of the Congo (DRC; Figure~\ref{fig:study_area}). The spatial frame is a nominal $5\,\mathrm{km}\times5\,\mathrm{km}$ grid in WGS 84 / UTM zone 35S (EPSG:32735). The grid was intersected with the union of the five USGS permissive tracts for sediment-hosted stratabound copper \citep{USGS2014CACB}, which retained 1,899 cells and clipped those at the tract edges. The tracts define the assessment frame; they are neither a geological contact nor the limit of mineralization. Twenty-seven cells without a tectonic-domain label in the prepared table, one of them positive, were excluded in earlier work on these data. We keep the resulting frame of 1,872 cells so that all results refer to the same cells. The frame covers about $21{,}600\,\mathrm{km}^2$ and extends about 560\,km along the axis of the belt. Clipping leaves cells between less than 1 and $25\,\mathrm{km}^2$ in area.
+The study region is the Central African Copperbelt across the border between northern Zambia and the southern Democratic Republic of the Congo (DRC; Figure~\ref{fig:study_area}). The spatial frame is a nominal $5\,\mathrm{km}\times5\,\mathrm{km}$ grid in WGS 84 / UTM zone 35S (EPSG:32735). The grid was intersected with the union of the five United States Geological Survey (USGS) permissive tracts for sediment-hosted stratabound copper \citep{USGS2014CACB}, which retained 1,899 cells and clipped those at the tract edges. The tracts define the assessment frame; they are neither a geological contact nor the limit of mineralization. Twenty-seven cells without a tectonic-domain label in the prepared table, one of them positive, were excluded in earlier work on these data. We keep the resulting frame of 1,872 cells so that all results refer to the same cells. The frame covers about $21{,}600\,\mathrm{km}^2$ and extends about 560\,km along the axis of the belt. Clipping leaves cells between less than 1 and $25\,\mathrm{km}^2$ in area.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.95\textwidth]{images/fig1_study_area_context_annotated.pdf}
-\caption{Regional geological context of the modelling frame: USGS permissive-tract outlines, mapped surficial lithology, compiled deposit and prospect locations, and tectonic domains after \citet{Daly2025}, which are shown for context only and are not used in the models. The six surficial-lithology classes are metasedimentary, silicic, metaigneous, alluvium-fluvial, alluvium-saline and water. Occurrence and tract data are from the USGS Central African Copperbelt assessment \citep{USGS2014CACB}, the structural compilation is from \citet{Selley2005}, and the lithology background is the Africa surficial lithology compilation \citep{SayreKabuchanga2015}.}
+\caption{Regional geological context of the modelling frame: USGS permissive-tract outlines, mapped surficial lithology, compiled deposit and prospect locations, and tectonic domains after \citet{Daly2025}, which are shown for context only and are not used in the models. The six surficial-lithology classes are metasedimentary, silicic, metaigneous, alluvium-fluvial, alluvium-saline and water. Occurrence and tract data are from the USGS Central African Copperbelt assessment \citep{USGS2014CACB}, the structural compilation is from \citet{Selley2005}, and the lithology background is the Africa surficial lithology compilation \citep{SayreKabuchanga2015}}
 \label{fig:study_area}
 \end{figure}
 
@@ -87,24 +97,24 @@ The response is the presence of a compiled occurrence record in a cell, not a co
 \subsection{Predictors}
 \label{sec:data}
 
-The model uses three regional predictors and cell area (Table~\ref{tab:data}). Several preparation steps were not recorded when the predictors were built. We reconstructed them from the source products and the prepared values (Supplementary Section~S1).
+The model uses three regional predictors and cell area (Table~\ref{tab:data}). Several preparation steps were not recorded when the predictors were built. We reconstructed them from the source products and the prepared values (Online Resource~1, Section~S1).
 
 \begin{table}[tbp]
 \centering
 \scriptsize
-\caption{Sources and preparation of the response, the predictors and cell area. Reconstruction details are in Supplementary Section~S1.}
+\caption{Sources and preparation of the response, the predictors and cell area. Reconstruction details are in Online Resource~1, Section~S1.}
 \label{tab:data}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
 \toprule
 Variable & Source & Preparation & Known limitations \\
 \midrule
-Occurrence response & USGS SIR 2010-5090-T \citep{USGS2014CACB}; 187 points & Positive if at least one record falls in the cell & Background denotes no compiled record; 1,000\,m positional accuracy \\
+Occurrence response & USGS Scientific Investigations Report 2010-5090-T \citep{USGS2014CACB}; 187 points & Positive if at least one record falls in the cell & Background denotes no compiled record; 1,000\,m positional accuracy \\
 \addlinespace
 Distance to mapped fault & Structural compilation in Fig.~1b of \citet{Selley2005}; 120 digitized lines & Distance from cell centroid to the nearest fault line (km) & Regional scale; fewer digitized lines in the Zambian part of the frame \\
 \addlinespace
 Distance to lithological contact & Africa surficial lithology \citep{SayreKabuchanga2015}, 3 arc-second raster & Distance from cell centroid to the nearest of 259 internal contact lines (km) & Surficial rather than bedrock lithology \\
 \addlinespace
-Bouguer gravity & WGM2012 complete Bouguer anomaly \citep{BGIWGM2012}, 2 arc-minute grid & Value of the nearest grid node (mGal) & Product identity inferred from companion grids; node offsets 0.07--2.56\,km \\
+Bouguer gravity & World Gravity Map 2012 (WGM2012) complete Bouguer anomaly \citep{BGIWGM2012}, 2 arc-minute grid & Value of the nearest grid node (mGal) & Product identity inferred from companion grids; node offsets 0.07--2.56\,km \\
 \addlinespace
 Cell area & Grid clipped to the permissive tracts & Clipped area (km$^2$), used as a fixed offset & Reflects the frame boundary, not geology \\
 \bottomrule
@@ -112,13 +122,13 @@ Cell area & Grid clipped to the permissive tracts & Clipped area (km$^2$), used 
 \end{table}
 
 \paragraph{Distance to mapped faults.}
-The fault predictor is the distance from each cell centroid to the nearest line of a 120-line digitization of the regional structural compilation in Figure~1b of \citet{Selley2005}. The figure is a regional-scale compilation, and the digitized lines represent the major faults and shear zones at that scale. The distances are reproduced exactly from the digitized lines (Supplementary Section~S1). The digitized lines are denser in the DRC than in the Zambian part of the frame. We return to this coverage difference in Section~\ref{sec:disc-predictors}.
+The fault predictor is the distance from each cell centroid to the nearest line of a 120-line digitization of the regional structural compilation in Figure~1b of \citet{Selley2005}. The figure is a regional-scale compilation, and the digitized lines represent the major faults and shear zones at that scale. The distances are reproduced exactly from the digitized lines (Online Resource~1, Section~S1). The digitized lines are denser in the DRC than in the Zambian part of the frame. We return to this coverage difference in Section~\ref{sec:disc-predictors}.
 
 \paragraph{Distance to lithological contacts.}
-The lithology source is the Africa surficial lithology raster \citep{SayreKabuchanga2015}. It compiles twelve geology, soil and lithology databases and mixes bedrock with unconsolidated parent materials, so it is not a bedrock host-rock map. Six classes occur in the frame. Polygonizing the clipped raster and removing the outer tract boundary gives 259 internal contact lines. The predictor is the distance from each cell centroid to the nearest of these lines (minimum 11\,m, median 12.0\,km). The prepared table also contains a categorical lithology attribute. It is the class of a nearby contact line rather than the lithology of the cell, and in earlier tests it did not improve held-out prediction, so it is not used (Supplementary Section~S1).
+The lithology source is the Africa surficial lithology raster \citep{SayreKabuchanga2015}. It compiles twelve geology, soil and lithology databases and mixes bedrock with unconsolidated parent materials, so it is not a bedrock host-rock map. Six classes occur in the frame. Polygonizing the clipped raster and removing the outer tract boundary gives 259 internal contact lines. The predictor is the distance from each cell centroid to the nearest of these lines (minimum 11\,m, median 12.0\,km). The prepared table also contains a categorical lithology attribute. It is the class of a nearby contact line rather than the lithology of the cell, and in earlier tests it did not improve held-out prediction, so it is not used (Online Resource~1, Section~S1).
 
 \paragraph{Bouguer gravity.}
-The gravity predictor is the 2 arc-minute WGM2012 complete Bouguer anomaly \citep{BGIWGM2012}, sampled at the grid node nearest each cell centroid without interpolation. The grid's own header names neither the product nor the datum; the product is identified from companion grids in the same distribution (Supplementary Section~S1).
+The gravity predictor is the 2 arc-minute World Gravity Map 2012 (WGM2012) complete Bouguer anomaly \citep{BGIWGM2012}, sampled at the grid node nearest each cell centroid without interpolation. The grid's own header names neither the product nor the datum; the product is identified from companion grids in the same distribution (Online Resource~1, Section~S1).
 
 \subsection{Sectors}
 \label{sec:sectors}
@@ -147,7 +157,7 @@ All & 562 & 1,872 & 138 & 7.4\% & 712 / 1,160 \\
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{images/transfer/fig2_partitions.pdf}
-\caption{The three sector partitions. (a)~Primary partition into four sectors of 468 cells. (b)~Partition cut at the largest gaps between positive cells, with every sector at least 100\,km long. (c)~Partition into sectors with 34 or 35 positive cells each. Numbers give the sector and, in brackets, its positive cells; Sector~1 is at the south-eastern end in every partition. Black dots mark the centroids of cells with a compiled occurrence record; the dashed line is the Zambia--DRC border.}
+\caption{The three sector partitions. (a)~Primary partition into four sectors of 468 cells. (b)~Partition cut at the largest gaps between positive cells, with every sector at least 100\,km long. (c)~Partition into sectors with 34 or 35 positive cells each. Numbers give the sector and, in brackets, its positive cells; Sector~1 is at the south-eastern end in every partition. Black dots mark the centroids of cells with a compiled occurrence record; the dashed line is the Zambia--DRC border}
 \label{fig:partitions}
 \end{figure}
 
@@ -169,9 +179,11 @@ where $z_f$, $z_c$ and $z_g$ are fault distance, contact distance and Bouguer gr
 \subsection{Estimation and specification}
 \label{sec:estimation}
 
-All models were fitted in PyMC \citep{Salvatier2016} with the No-U-Turn sampler \citep{Hoffman2014}. The four primary leave-one-sector-out fits used four chains of 1,200 draws after 1,800 tuning steps (target acceptance 0.97). The 98 further fits used two chains of 1,000 draws after 1,500 tuning steps (target acceptance 0.97), with a recorded seed for each fit. A fit was accepted only with no divergent transitions, rank-normalized $\hat R<1.05$, and bulk and tail effective sample sizes of at least 200 for every parameter. All 102 fits met these criteria at the first attempt: across the primary fits the maximum $\hat R$ was 1.002 and the minimum bulk effective sample size 1,643; across the further fits these were 1.009 and 284. Held-out predictions are posterior means of the cell probability over all draws.
+All models were fitted by Markov chain Monte Carlo (MCMC) in PyMC \citep{Salvatier2016} with the No-U-Turn sampler \citep{Hoffman2014}. The four primary leave-one-sector-out fits used four chains of 1,200 draws after 1,800 tuning steps (target acceptance 0.97). The 98 further fits used two chains of 1,000 draws after 1,500 tuning steps (target acceptance 0.97), with a recorded seed for each fit. A fit was accepted only with no divergent transitions, rank-normalized $\hat R<1.05$, and bulk and tail effective sample sizes of at least 200 for every parameter. All 102 fits met these criteria at the first attempt: across the primary fits the maximum $\hat R$ was 1.002 and the minimum bulk effective sample size 1,643; across the further fits these were 1.009 and 284. Held-out predictions are posterior means of the cell probability over all draws.
 
-The specification, including the model, the metrics, every analysis below, the decision rules and the primary partition, was written and its SHA-256 hash recorded before any model was fitted. It allowed maximum a posteriori estimation for the secondary analyses if its pooled held-out log score was within 0.002 per cell of full MCMC in the primary fits. It differed by $-0.0046$ per cell, mostly in Sector~1, where the plug-in estimate was overconfident. A versioned amendment, recorded before any secondary fit, therefore replaced it with full MCMC everywhere and, to keep the computation feasible, reduced the random cross-validation from 20 to 10 repeats. Nothing else was changed (Supplementary Section~S2).
+The specification, including the model, the metrics, every analysis below, the decision rules and the primary partition, was written and its SHA-256 hash recorded before any model was fitted. It allowed maximum a posteriori estimation for the secondary analyses if its pooled held-out log score was within 0.002 per cell of full MCMC in the primary fits. It differed by $-0.0046$ per cell, mostly in Sector~1, where the plug-in estimate was overconfident. A versioned amendment, recorded before any secondary fit, therefore replaced it with full MCMC everywhere and, to keep the computation feasible, reduced the random cross-validation from 20 to 10 repeats. Nothing else was changed (Online Resource~1, Section~S2).
+
+Analyses used Python 3.12.15 with PyMC 5.25.1 \citep{Salvatier2016}, PyTensor 2.31.7, ArviZ 0.23.4 \citep{Kumar2019}, NumPy 2.2.6, pandas 2.3.3 and SciPy 1.15.3. Figures were drawn with Matplotlib 3.11.2 and GeoPandas 1.2.0, and Figure~\ref{fig:study_area} was finished in QGIS 3.40.15.
 
 \subsection{Validation designs}
 \label{sec:designs}
@@ -252,7 +264,7 @@ Pooled & 0.721 (0.687--0.755) & 0.130 (0.074) & $-0.263$ & $+0.009$ & 0.091 / 0.
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{images/transfer/fig4_sector_transfer.pdf}
-\caption{Transfer to each held-out sector. (a)~ROC-AUC with 95\% class-stratified bootstrap intervals; the dashed line is the pooled value. (b)~Observed proportion of positive cells (black) and mean predicted probability (orange) in each held-out sector. The model ranks cells comparably in every sector but over-predicts at the south-eastern end and under-predicts at the north-western end.}
+\caption{Transfer to each held-out sector. (a)~ROC-AUC with 95\% class-stratified bootstrap intervals; the dashed line is the pooled value. (b)~Observed proportion of positive cells (black) and mean predicted probability (orange) in each held-out sector. The model ranks cells comparably in every sector but over-predicts at the south-eastern end and under-predicts at the north-western end}
 \label{fig:sector}
 \end{figure}
 
@@ -261,7 +273,7 @@ The held-out probability map (Figure~\ref{fig:heldout}a) shows the same pattern:
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{images/transfer/fig3_heldout_map.pdf}
-\caption{(a)~Posterior mean held-out probability of a compiled occurrence; each sector is predicted by the model trained on the other three. The colour scale is square-root stretched. (b)~Area of applicability \citep{Meyer2021}: cells whose predictor values resemble those of the training sectors (blue) and cells outside it (orange). S1--S4 label the sectors of the primary partition; black dots mark positive cells, and the dashed line is the Zambia--DRC border.}
+\caption{(a)~Posterior mean held-out probability of a compiled occurrence; each sector is predicted by the model trained on the other three. The colour scale is square-root stretched. (b)~Area of applicability \citep{Meyer2021}: cells whose predictor values resemble those of the training sectors (blue) and cells outside it (orange). S1--S4 label the sectors of the primary partition; black dots mark positive cells, and the dashed line is the Zambia--DRC border}
 \label{fig:heldout}
 \end{figure}
 
@@ -270,12 +282,12 @@ The held-out probability map (Figure~\ref{fig:heldout}a) shows the same pattern:
 
 Trained on a single sector, the model still ranked cells of other sectors better than chance in all twelve combinations (ROC-AUC 0.56--0.95; Figure~\ref{fig:matrix}a). Its probabilities, however, beat the source base rate in only three combinations, all between neighbouring sectors: Sector~1 to~2 ($+0.070$ per cell, from nine training positives), Sector~2 to~1 ($+0.042$) and Sector~3 to~4 ($+0.046$; Figure~\ref{fig:matrix}b). Skill fell with distance along the belt, to $-0.42$ and $-0.58$ per cell between the two end sectors. Transfer was not symmetric: the mean absolute difference between the log scores of $A\to B$ and $B\to A$ was 0.162 per cell.
 
-More training data did not always help. For Sector~4, a model trained on Sector~3 alone (log score $-0.356$, ROC-AUC 0.723) did as well as one trained on all three other sectors ($-0.368$, 0.740). For Sector~1, a model trained on Sector~2 alone scored better ($-0.078$) than one trained on Sectors~2--4 ($-0.182$). This is consistent with the higher base rate of the north-western sectors being carried into the prediction. The full matrix, including the six two-sector training sets, is in Supplementary Table~S3.
+More training data did not always help. For Sector~4, a model trained on Sector~3 alone (log score $-0.356$, ROC-AUC 0.723) did as well as one trained on all three other sectors ($-0.368$, 0.740). For Sector~1, a model trained on Sector~2 alone scored better ($-0.078$) than one trained on Sectors~2--4 ($-0.182$). This is consistent with the higher base rate of the north-western sectors being carried into the prediction. The full matrix, including the six two-sector training sets, is in Online Resource~1, Table~S3.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{images/transfer/fig5_transfer_matrix.pdf}
-\caption{Transfer from a single training sector (rows) to each other sector (columns). (a)~ROC-AUC. (b)~Log-score skill per cell against the prevalence of the training sector; blue cells beat that base rate and red cells do not, on a scale symmetric about zero. Sector~1 has nine positive cells, so models trained on it are not interpreted alone.}
+\caption{Transfer from a single training sector (rows) to each other sector (columns). (a)~ROC-AUC. (b)~Log-score skill per cell against the prevalence of the training sector; blue cells beat that base rate and red cells do not, on a scale symmetric about zero. Sector~1 has nine positive cells, so models trained on it are not interpreted alone}
 \label{fig:matrix}
 \end{figure}
 
@@ -296,7 +308,7 @@ A locally fitted model beat the recalibrated transfer model only in Sector~2 ($+
 \toprule
 Sector & Transfer log score & Base-rate gain & Slope gain & Local-refit gain \\
 \midrule
-1 (SE) & $-0.182$ & $+0.098$ & $-0.001$ & $+0.014$$^{*}$ \\
+1 (SE) & $-0.182$ & $+0.098$ & $-0.001$ & $+0.014$$^{\mathrm{a}}$ \\
  & & [$+0.020$, $+0.189$] & [$-0.005$, $+0.002$] & [$-0.005$, $+0.036$] \\
 2 & $-0.243$ & $+0.002$ & $+0.008$ & $+0.030$ \\
  & & [$-0.009$, $+0.014$] & [$-0.002$, $+0.020$] & [$+0.000$, $+0.057$] \\
@@ -308,14 +320,14 @@ Sector & Transfer log score & Base-rate gain & Slope gain & Local-refit gain \\
 \end{tabular}
 \begin{tablenotes}
 \footnotesize
-\item[$*$] Inner training folds hold 3--8 positive cells; not interpreted.
+\item[a] Inner training folds hold 3--8 positive cells; not interpreted
 \end{tablenotes}
 \end{table}
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.75\textwidth]{images/transfer/fig6_decomposition.pdf}
-\caption{Gain in held-out log score per cell from three successive oracle corrections, which use the labels of the held-out sector: re-estimating the intercept (base rate), also rescaling the slopes, and refitting the model within the sector. Bars show 95\% spatial-block bootstrap intervals. The hatched bar (Sector~1, local refit) rests on inner training folds with 3--8 positive cells.}
+\caption{Gain in held-out log score per cell from three successive oracle corrections, which use the labels of the held-out sector: re-estimating the intercept (base rate), also rescaling the slopes, and refitting the model within the sector. Bars show 95\% spatial-block bootstrap intervals. The hatched bar (Sector~1, local refit) rests on inner training folds with 3--8 positive cells}
 \label{fig:decomposition}
 \end{figure}
 
@@ -324,17 +336,17 @@ Sector & Transfer log score & Base-rate gain & Slope gain & Local-refit gain \\
 
 The held-out sectors differ in how far they extend beyond the predictor space of the training data. In Sector~1, 36\% of cells had fault distances outside the 1st--99th percentile of the training values, reflecting the fewer digitized fault lines in Zambia. In Sector~2, 21\% of cells were outside the training range of gravity, and in Sector~3, about 20\% were outside that of contact distance. In Sector~4 no term exceeded 5\%. Correspondingly, 64\% of cells in Sectors~1 and~2 lay outside the area of applicability, against 41\% in Sector~3 and 11\% in Sector~4 (Figure~\ref{fig:heldout}b).
 
-The positive cells of the south-east lie mostly in this unfamiliar space: 8 of the 9 positive cells in Sector~1 and 29 of 31 in Sector~2 were outside the area of applicability, against 11 of 37 in Sector~3 and 9 of 61 in Sector~4. Ranking in Sectors~1 and~2 was nevertheless no worse than elsewhere (Table~\ref{tab:loso}). Being outside the area of applicability marks where the training data do not cover the predictor combinations; it did not by itself predict poor ranking here. Because positive cells concentrate outside it in the south-east, mean log scores inside and outside the area are dominated by prevalence and are given only in Supplementary Table~S4.
+The positive cells of the south-east lie mostly in this unfamiliar space: 8 of the 9 positive cells in Sector~1 and 29 of 31 in Sector~2 were outside the area of applicability, against 11 of 37 in Sector~3 and 9 of 61 in Sector~4. Ranking in Sectors~1 and~2 was nevertheless no worse than elsewhere (Table~\ref{tab:loso}). Being outside the area of applicability marks where the training data do not cover the predictor combinations; it did not by itself predict poor ranking here. Because positive cells concentrate outside it in the south-east, mean log scores inside and outside the area are dominated by prevalence and are given only in Online Resource~1, Table~S4.
 
 \subsection{Which predictor relationships transfer}
 \label{sec:res-predictors}
 
-In all four leave-one-sector-out fits, occurrence intensity was highest close to contacts and faults and decreased with distance over most of the observed range (negative linear and positive quadratic terms), and it decreased with Bouguer gravity. Every 95\% interval excluded zero (Supplementary Table~S5). The within-sector associations of the individual predictors were less uniform (Table~\ref{tab:predictors}; Figure~\ref{fig:predictors}). Because these predictor-level results changed with the sector boundaries (Section~\ref{sec:res-robustness}), they are exploratory.
+In all four leave-one-sector-out fits, occurrence intensity was highest close to contacts and faults and decreased with distance over most of the observed range (negative linear and positive quadratic terms), and it decreased with Bouguer gravity. Every 95\% interval excluded zero (Online Resource~1, Table~S5). The within-sector associations of the individual predictors were less uniform (Table~\ref{tab:predictors}; Figure~\ref{fig:predictors}). Because these predictor-level results changed with the sector boundaries (Section~\ref{sec:res-robustness}), they are exploratory.
 
 \begin{itemize}
-\item \textbf{Contact distance transfers.} Positive cells were closer to contacts than background cells in Sectors~1, 2 and~4. The association weakened towards the north-west (ROC-AUC 0.84 in Sector~1 and 0.60 in Sector~4) and was not resolved in Sector~3.
-\item \textbf{Bouguer gravity partly transfers.} Positive cells had lower gravity in Sectors~1 and~2 (ROC-AUC 0.85 and 0.78), but not in Sectors~3 and~4 (0.57 and 0.51). Single-sector fits showed the same split: the gravity coefficient was $-1.27$ and $-1.09$ when trained on Sectors~1 and~2, with intervals excluding zero, and $-0.15$ and $-0.07$ when trained on Sectors~3 and~4.
-\item \textbf{Fault distance partly transfers.} Positive cells were closer to mapped faults in Sector~3 (ROC-AUC 0.73), unresolved in Sectors~2 and~4, and farther from them in Sector~1 (0.24). The model trained on Sector~1 alone had a positive linear fault coefficient ($+1.70$; 95\% interval $+0.55$ to $+2.92$).
+\item \emph{Contact distance transfers.} Positive cells were closer to contacts than background cells in Sectors~1, 2 and~4. The association weakened towards the north-west (ROC-AUC 0.84 in Sector~1 and 0.60 in Sector~4) and was not resolved in Sector~3.
+\item \emph{Bouguer gravity partly transfers.} Positive cells had lower gravity in Sectors~1 and~2 (ROC-AUC 0.85 and 0.78), but not in Sectors~3 and~4 (0.57 and 0.51). Single-sector fits showed the same split: the gravity coefficient was $-1.27$ and $-1.09$ when trained on Sectors~1 and~2, with intervals excluding zero, and $-0.15$ and $-0.07$ when trained on Sectors~3 and~4.
+\item \emph{Fault distance partly transfers.} Positive cells were closer to mapped faults in Sector~3 (ROC-AUC 0.73), unresolved in Sectors~2 and~4, and farther from them in Sector~1 (0.24). The model trained on Sector~1 alone had a positive linear fault coefficient ($+1.70$; 95\% interval $+0.55$ to $+2.92$).
 \end{itemize}
 
 \begin{table}[tbp]
@@ -364,7 +376,7 @@ Equal positives & partly & partly & partly \\
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.75\textwidth]{images/transfer/fig7_predictors.pdf}
-\caption{Within-sector ROC-AUC of each predictor alone, with 95\% class-stratified bootstrap intervals. Distances are scored so that closer is more prospective, and gravity so that lower is more prospective. Values below 0.5 mean that positive cells lie farther away or at higher gravity than background cells.}
+\caption{Within-sector ROC-AUC of each predictor alone, with 95\% class-stratified bootstrap intervals. Distances are scored so that closer is more prospective, and gravity so that lower is more prospective. Values below 0.5 mean that positive cells lie farther away or at higher gravity than background cells}
 \label{fig:predictors}
 \end{figure}
 
@@ -428,7 +440,7 @@ The gravity association was regional. Low Bouguer gravity marked positive cells 
 
 The fault-distance reversal in Sector~1 most likely reflects the coverage of the digitized fault layer rather than geology. The digitized lines are dense in the DRC and fewer in the Zambian part of the frame, where 36\% of cells lie beyond the training range of fault distance. In such a sector, positive cells can lie far from any mapped fault simply because the faults near them are not among the digitized lines. All nine positive cells of Sector~1 lie 44--98\,km from the nearest digitized fault line, far beyond most training cells (mean 13.5\,km). At such distances the fitted quadratic fault term turns upward again, so part of the Sector~1 ranking comes from extrapolating that curve. This is why ranking there depends so strongly on the squared terms. A predictor whose coverage differs between regions transfers poorly even if the underlying geological relationship holds everywhere.
 
-Earlier work on these data also tested whether letting the intercept or the predictor relationships vary between tectonic domains \citep{Daly2025} improves transfer. Domain-varying distance relationships did not improve held-out prediction, as fixed or as hierarchical effects. A domain-varying gravity relationship improved prediction only in a hierarchical model that had been suggested by the data, and not in a fixed-effect version (Supplementary Section~S7). Adding geological domain structure therefore does not repair transfer in this frame. This is consistent with the decomposition, which locates most of the loss in the base rate rather than in the relationships.
+Earlier work on these data also tested whether letting the intercept or the predictor relationships vary between tectonic domains \citep{Daly2025} improves transfer. Domain-varying distance relationships did not improve held-out prediction, as fixed or as hierarchical effects. A domain-varying gravity relationship improved prediction only in a hierarchical model that had been suggested by the data, and not in a fixed-effect version (Online Resource~1, Section~S7). Adding geological domain structure therefore does not repair transfer in this frame. This is consistent with the decomposition, which locates most of the loss in the base rate rather than in the relationships.
 
 \subsection{Implications for validating prospectivity models}
 
@@ -447,13 +459,13 @@ The oracle decomposition used here costs two small fits per region and shows whe
 \label{sec:limitations}
 
 \begin{enumerate}
-\item \textbf{Few transfer units.} Four sectors give four transfer estimates, not a sampling distribution. Sector~1 has nine positive cells, so its ranking estimate is fragile (Section~\ref{sec:res-robustness}). The spatial-block intervals condition on the fixed predictions and do not include refitting uncertainty.
-\item \textbf{Partition dependence.} The primary sector boundaries are arbitrary with respect to deposit clusters. Predictor-level conclusions changed under one alternative partition, which is itself optimistic because its boundaries cross dense clusters.
-\item \textbf{Confounding.} Country, geological setting, fault-line coverage and occurrence density change together along the belt. The design shows that transfer fails and where, but not which of these factors causes the failure.
-\item \textbf{Occurrence labels.} Background cells denote the absence of a compiled record, not verified absence. Base rates therefore reflect exploration and compilation as well as mineralization, and positional uncertainty of 1,000\,m can move records between neighbouring cells.
-\item \textbf{Predictors.} The three predictors are regional, two-dimensional proxies. The digitized fault lines are uneven in coverage; the contact layer is surficial; and the gravity product was identified indirectly. Uncertainty in the input layers is not propagated.
-\item \textbf{Residual dependence.} Spatial autocorrelation can cross sector boundaries, so even leave-one-sector-out scores may be optimistic for genuinely new ground. Transfer along one belt is not transfer to a different belt or to frontier terrain.
-\item \textbf{Oracle corrections.} The decomposition uses the labels of the held-out sector. It diagnoses the source of the loss; it is not a correction available in practice.
+\item \emph{Few transfer units.} Four sectors give four transfer estimates, not a sampling distribution. Sector~1 has nine positive cells, so its ranking estimate is fragile (Section~\ref{sec:res-robustness}). The spatial-block intervals condition on the fixed predictions and do not include refitting uncertainty.
+\item \emph{Partition dependence.} The primary sector boundaries are arbitrary with respect to deposit clusters. Predictor-level conclusions changed under one alternative partition, which is itself optimistic because its boundaries cross dense clusters.
+\item \emph{Confounding.} Country, geological setting, fault-line coverage and occurrence density change together along the belt. The design shows that transfer fails and where, but not which of these factors causes the failure.
+\item \emph{Occurrence labels.} Background cells denote the absence of a compiled record, not verified absence. Base rates therefore reflect exploration and compilation as well as mineralization, and positional uncertainty of 1,000\,m can move records between neighbouring cells.
+\item \emph{Predictors.} The three predictors are regional, two-dimensional proxies. The digitized fault lines are uneven in coverage; the contact layer is surficial; and the gravity product was identified indirectly. Uncertainty in the input layers is not propagated.
+\item \emph{Residual dependence.} Spatial autocorrelation can cross sector boundaries, so even leave-one-sector-out scores may be optimistic for genuinely new ground. Transfer along one belt is not transfer to a different belt or to frontier terrain.
+\item \emph{Oracle corrections.} The decomposition uses the labels of the held-out sector. It diagnoses the source of the loss; it is not a correction available in practice.
 \end{enumerate}
 
 \section{Conclusions}
@@ -465,7 +477,7 @@ For regional prospectivity work, the results support using transferred models fo
 \backmatter
 
 \bmhead{Supplementary information}
-The online supplementary material describes the reconstruction of the predictors, the specification and its amendment, the full sector-to-sector transfer results, covariate shift, coefficients, model variants and alternative partitions, the earlier geological-domain models, and MCMC diagnostics (Sections S1--S8, Tables S1--S9).
+Online Resource 1 (ESM\_1.pdf) describes the reconstruction of the predictors, the specification and its amendment, the full sector-to-sector transfer results, covariate shift, coefficients, model variants and alternative partitions, the earlier geological-domain models, and MCMC diagnostics (Sections S1--S8, Tables S1--S9).
 
 \section*{Statements and Declarations}
 
