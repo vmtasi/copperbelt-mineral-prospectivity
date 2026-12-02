@@ -10,12 +10,12 @@ The transfer analysis and all its outputs are in \texttt{paper\_1/transfer/} of 
 \section{Checks of the response and predictors}
 \label{sec:s1}
 
-The contact-distance column was computed by a script in the repository, with checksummed output. The other columns of the modelling table were prepared in QGIS and were checked by recomputing them from the source products where possible (Table~\ref{tab:s1}).
+The contact-distance column was computed by a script in the repository, with checksummed output. The other columns of the modelling table were prepared in QGIS and were checked against the source products (Table~\ref{tab:s1}).
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Checks of the response and predictors. \emph{Confirmed}: recomputed from the source product. \emph{Inferred}: consistent with the source product but not recomputed.}
+\caption{Checks of the response and predictors. \emph{Confirmed}: recomputed from the source product.}
 \label{tab:s1}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}}
 \toprule
@@ -27,7 +27,7 @@ Contact distance & Minimum planar distance from each cell centroid to the 259 in
 \addlinespace
 Fault distance & Distance from the cell centroid to the nearest of 120 lines digitized from Fig.~1b of Selley et al.\ (2005). Recomputing the distances from these lines reproduces all 1,872 stored values within 1\,m (Section~\ref{sec:s1-fault}). & Confirmed \\
 \addlinespace
-Bouguer gravity & Nearest 2 arc-minute grid node to the centroid, without interpolation; centroid-to-node offsets 0.07--2.56\,km (median 1.47\,km). The grid header names neither product nor datum; the product is identified as the WGM2012 complete Bouguer anomaly from companion free-air, disturbance and topography grids that share its limits and spacing. The values have not been recomputed from the grid. & Inferred \\
+Bouguer gravity & WGM2012 complete Bouguer anomaly as downloaded from the BGI (file header \texttt{WGM2012\_Bouguer\_ponc\_2min}, 2 arc-minute nodes). Nearest grid node to the centroid by geodesic distance, without interpolation; centroid-to-node offsets 0.07--2.55\,km (median 1.48\,km). Resampling the grid reproduces all 1,872 values exactly. & Confirmed \\
 \addlinespace
 Lithology attribute & Class of the nearest contact line, assigned in QGIS by a nearest-feature join, rather than the lithology of the cell (Section~\ref{sec:s1-lithology}); not used in the transfer model. & Confirmed (95.4\%) \\
 \addlinespace

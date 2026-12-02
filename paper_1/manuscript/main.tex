@@ -115,7 +115,7 @@ Distance to mapped fault & Structural compilation in Fig.~1b of \citet{Selley200
 \addlinespace
 Distance to lithological contact & Africa surficial lithology \citep{SayreKabuchanga2015}, 3 arc-second raster & Distance from cell centroid to the nearest of 259 internal contact lines (km) & Surficial rather than bedrock lithology \\
 \addlinespace
-Bouguer gravity & World Gravity Map 2012 (WGM2012) complete Bouguer anomaly \citep{BGIWGM2012}, 2 arc-minute grid & Value of the nearest grid node (mGal) & Product identity inferred from companion grids; node offsets 0.07--2.56\,km \\
+Bouguer gravity & World Gravity Map 2012 (WGM2012) complete Bouguer anomaly \citep{BGIWGM2012}, 2 arc-minute grid & Value of the nearest grid node (mGal), without interpolation & Node offsets 0.07--2.55\,km \\
 \addlinespace
 Cell area & Grid clipped to the permissive tracts & Clipped area (km$^2$), used as a fixed offset & Reflects the frame boundary, not geology \\
 \bottomrule
@@ -129,7 +129,7 @@ The fault predictor is the distance from each cell centroid to the nearest line 
 The lithology source is the Africa surficial lithology raster \citep{SayreKabuchanga2015}. It compiles twelve geology, soil and lithology databases and mixes bedrock with unconsolidated parent materials, so it is not a bedrock host-rock map. Six classes occur in the frame. Polygonizing the clipped raster and removing the outer tract boundary gives 259 internal contact lines. The predictor is the distance from each cell centroid to the nearest of these lines (minimum 11\,m, median 12.0\,km). Lithology class is not used as a predictor. The class attribute of each cell in the modelling table was assigned in QGIS from the nearest contact line rather than from the lithology of the cell, and removing it from a model with the same sectors changed held-out scores negligibly (Online Resource~1, Section~S1).
 
 \paragraph{Bouguer gravity.}
-The gravity predictor is the 2 arc-minute World Gravity Map 2012 (WGM2012) complete Bouguer anomaly \citep{BGIWGM2012}, sampled at the grid node nearest each cell centroid without interpolation. The grid file does not name its product; it is identified as WGM2012 from the companion grids distributed with it (Online Resource~1, Section~S1).
+The gravity predictor is the 2 arc-minute World Gravity Map 2012 (WGM2012) complete Bouguer anomaly \citep{BGIWGM2012}, obtained from the Bureau Gravim\'etrique International (BGI) and sampled at the grid node nearest each cell centroid without interpolation. Resampling the grid reproduces all 1,872 values exactly (Online Resource~1, Section~S1).
 
 \subsection{Sectors}
 \label{sec:sectors}
@@ -464,7 +464,7 @@ The oracle decomposition used here costs two small fits per region and shows whe
 \item \emph{Partition dependence.} The primary sector boundaries are arbitrary with respect to deposit clusters. Predictor-level conclusions changed under one alternative partition, which is itself optimistic because its boundaries cross dense clusters.
 \item \emph{Confounding.} Country, geological setting, fault-line coverage and occurrence density change together along the belt. The design shows that transfer fails and where, but not which of these factors causes the failure.
 \item \emph{Occurrence labels.} Background cells denote the absence of a compiled record, not verified absence. Base rates therefore reflect exploration and compilation as well as mineralization, and positional uncertainty of 1,000\,m can move records between neighbouring cells.
-\item \emph{Predictors.} The three predictors are regional, two-dimensional proxies. The digitized fault lines are uneven in coverage; the contact layer is surficial; and the gravity product was identified indirectly. Uncertainty in the input layers is not propagated.
+\item \emph{Predictors.} The three predictors are regional, two-dimensional proxies. The digitized fault lines are uneven in coverage, the contact layer is surficial, and gravity is taken from the nearest node of a 2 arc-minute grid. Uncertainty in the input layers is not propagated.
 \item \emph{Residual dependence.} Spatial autocorrelation can cross sector boundaries, so even leave-one-sector-out scores may be optimistic for genuinely new ground. Transfer along one belt is not transfer to a different belt or to frontier terrain.
 \item \emph{Oracle corrections.} The decomposition uses the labels of the held-out sector. It diagnoses the source of the loss; it is not a correction available in practice.
 \end{enumerate}
