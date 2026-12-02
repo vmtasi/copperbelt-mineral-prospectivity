@@ -1,18 +1,20 @@
 """Build the Natural Resources Research upload package from paper_1/manuscript.
 
-Run after compiling main.tex and supplementary.tex (latexmk -pdf). Produces, in
+Run after compiling main.tex (latexmk -pdf). Produces, in
 work/nrr_submission_<date>/:
 
     flat_source/                     manuscript.tex, manuscript.bbl, references.bib,
                                      sn-jnl.cls, sn-apacite.bst, Fig1.pdf ... Fig7.pdf
     Tasi_NRR_latex_source.zip        the same files, no sub-folders (Editorial Manager)
     Tasi_NRR_manuscript.pdf          the compiled manuscript, for checking
-    ESM_1.pdf                        Online Resource 1 (supplementary material)
 
 Editorial Manager needs a flat folder and a main file called "manuscript"; the
-journal asks for figure files named Fig1, Fig2, ... in order of appearance. The flat
-source is test-compiled in a scratch copy (pdflatex, bibtex, pdflatex x2) so that a
-missing file or a broken path shows up here rather than in Editorial Manager.
+journal asks for figure files named Fig1, Fig2, ... in order of appearance. Its
+LaTeX route offers no item type for supplementary material, so main.tex appends
+Online Resource 1 after the references; every \\input (the supplement text and its
+generated tables) is written into manuscript.tex here. The flat source is
+test-compiled in a scratch copy (pdflatex, bibtex, pdflatex x2) so that a missing
+file or a broken path shows up here rather than in Editorial Manager.
 """
 import datetime as dt
 import re
@@ -32,6 +34,15 @@ PREPRINT_SWITCH = re.compile(
     r"\\ifdefined\\preprintmode\s*\n\\documentclass\[[^\]]*\]\{sn-jnl\}\s*\n\\else\s*\n"
     r"(\\documentclass\[[^\]]*\]\{sn-jnl\})\s*\n\\fi\s*\n"
 )
+INPUT = re.compile(r"\\input\{([^}]+)\}")
+
+
+def inline_inputs(tex: str) -> str:
+    """Replace each \\input{file} with the file's text, recursively."""
+    def read(match: re.Match) -> str:
+        text = (SRC / match.group(1)).read_text(encoding="utf-8")
+        return inline_inputs(text.rstrip("\r\n"))
+    return INPUT.sub(read, tex)
 
 
 def flatten() -> int:
@@ -39,6 +50,8 @@ def flatten() -> int:
     # Keep only the journal class line, so the upload has a plain \documentclass.
     tex, n = PREPRINT_SWITCH.subn(lambda m: m.group(1) + "\n", tex)
     assert n == 1, "documentclass switch not found"
+    tex = inline_inputs(tex)
+    assert not INPUT.search(tex), "an \\input is left"
     figures = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex)
     assert len(figures) == len(set(figures)), "a figure is included twice"
     for number, path in enumerate(figures, start=1):
@@ -90,7 +103,6 @@ def main() -> None:
         for p in sorted(FLAT.iterdir()):
             bundle.write(p, p.name)
     shutil.copy2(SRC / "main.pdf", OUT / "Tasi_NRR_manuscript.pdf")
-    shutil.copy2(SRC / "supplementary.pdf", OUT / "ESM_1.pdf")
     print(f"\nFlat source compiles on its own: {pages} pages, {n_fig} figures, .bbl reproduced.")
     print(f"Package: {OUT}")
     for p in sorted(OUT.iterdir()):

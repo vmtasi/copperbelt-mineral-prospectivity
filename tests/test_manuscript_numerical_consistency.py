@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANUSCRIPT = ROOT / "paper_1" / "manuscript"
 TEX_PATH = MANUSCRIPT / "main.tex"
 SUPPLEMENT_PATH = MANUSCRIPT / "supplementary.tex"
+SUPPLEMENT_BODY_PATH = MANUSCRIPT / "online_resource_1_body.tex"
 TRANSFER = ROOT / "paper_1" / "transfer"
 METRICS = TRANSFER / "metrics"
 FRAME = ROOT / "paper_1" / "v15" / "data" / "v15_model_frame.csv"
@@ -285,7 +286,8 @@ def test_manuscript_has_no_internal_labels():
 
 
 def test_every_figure_and_supplement_table_exists():
-    for path_text in (_manuscript(), SUPPLEMENT_PATH.read_text(encoding="utf-8")):
+    for path_text in (_manuscript(), SUPPLEMENT_PATH.read_text(encoding="utf-8"),
+                      SUPPLEMENT_BODY_PATH.read_text(encoding="utf-8")):
         for match in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", path_text):
             assert (MANUSCRIPT / match).exists(), match
         for match in re.findall(r"\\input\{([^}]+)\}", path_text):
@@ -314,4 +316,5 @@ def test_regional_context_figure_names_all_lithology_classes():
     for name in ("metasedimentary", "silicic", "metaigneous", "alluvium-fluvial",
                  "alluvium-saline", "water"):
         assert name in caption
-    assert "context only" in caption
+    # Domains: context for the primary model, but one variant and the frame use them.
+    assert "not used in the primary model" in caption

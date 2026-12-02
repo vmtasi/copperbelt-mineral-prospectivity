@@ -55,7 +55,7 @@ def _skill(frame: pd.DataFrame) -> float:
 
 
 def lithology_rules_table() -> Path:
-    """Table S2: agreement of the stored lithology attribute with candidate rules.
+    """Table S2: agreement of the lithology attribute with four possible definitions.
 
     Source: the audit written by ``src/audit_lithology_class_assignment.py``.
     """
@@ -74,7 +74,7 @@ def lithology_rules_table() -> Path:
     lines = [
         r"\begin{tabular}{p{0.62\textwidth}rrr}",
         r"\toprule",
-        r"Candidate rule & Cells & Matches & Agreement \\",
+        r"Definition & Cells & Matches & Agreement \\",
         r"\midrule",
     ]
     for key, label in labels.items():
@@ -104,7 +104,7 @@ def transfer_matrix_table() -> Path:
             frame = pd.read_csv(predictions / "T0_mcmc_loo.csv")
             label = "Other three sectors"
         frame = frame.loc[frame["target_sector"] == target]
-        flag = "$^{*}$" if record.few_training_positives else ""
+        flag = "$^{\\mathrm{a}}$" if record.few_training_positives else ""  # table footnote a
         rows.append(
             (
                 record.source_type,
@@ -282,7 +282,7 @@ def domain_table() -> Path:
         ("fixed-effect ladder", "N1-N2"): "Domain-varying distance terms",
         ("fixed-effect ladder", "N2-N3"): "Domain-varying gravity term",
         ("V15 hierarchical reference", "M1-M2"): "Domain-varying distance terms",
-        ("V15 hierarchical reference", "M2-M3"): "Domain-varying gravity term$^{\\dagger}$",
+        ("V15 hierarchical reference", "M2-M3"): "Domain-varying gravity term$^{\\mathrm{a}}$",
     }
     structure = {
         "fixed-effect ladder": "Fixed effects",

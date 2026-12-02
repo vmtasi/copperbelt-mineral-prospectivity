@@ -11,6 +11,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xurl}
+\usepackage{placeins}% \FloatBarrier in Online Resource 1 only
 
 % sn-jnl's \orcid expects an Orcidlogo.eps that the template package does not
 % ship; show a linked "iD" label instead.
@@ -80,12 +81,12 @@ All analyses, decision rules and the primary partition were fixed in a written s
 \subsection{Modelling frame}
 \label{sec:study_area}
 
-The study region is the Central African Copperbelt across the border between northern Zambia and the southern Democratic Republic of the Congo (DRC; Figure~\ref{fig:study_area}). The spatial frame is a nominal $5\,\mathrm{km}\times5\,\mathrm{km}$ grid in WGS 84 / UTM zone 35S (EPSG:32735). The grid was intersected with the union of the five United States Geological Survey (USGS) permissive tracts for sediment-hosted stratabound copper \citep{USGS2014CACB}, which retained 1,899 cells and clipped those at the tract edges. The tracts define the assessment frame; they are neither a geological contact nor the limit of mineralization. Twenty-seven cells without a tectonic-domain label in the prepared table, one of them positive, were excluded in earlier work on these data. We keep the resulting frame of 1,872 cells so that all results refer to the same cells. The frame covers about $21{,}600\,\mathrm{km}^2$ and extends about 560\,km along the axis of the belt. Clipping leaves cells between less than 1 and $25\,\mathrm{km}^2$ in area.
+The study region is the Central African Copperbelt across the border between northern Zambia and the southern Democratic Republic of the Congo (DRC; Figure~\ref{fig:study_area}). The spatial frame is a nominal $5\,\mathrm{km}\times5\,\mathrm{km}$ grid in WGS 84 / UTM zone 35S (EPSG:32735). The grid was intersected with the union of the five United States Geological Survey (USGS) permissive tracts for sediment-hosted stratabound copper \citep{USGS2014CACB}, which retained 1,899 cells and clipped those at the tract edges. The tracts define the assessment frame; they are neither a geological contact nor the limit of mineralization. Twenty-seven cells without a tectonic-domain label, one of them positive, are excluded so that the frame matches that of the domain models in Online Resource~1, Section~S7, leaving 1,872 cells. The frame covers about $21{,}600\,\mathrm{km}^2$ and extends about 560\,km along the axis of the belt. Clipping leaves cells between less than 1 and $25\,\mathrm{km}^2$ in area.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.95\textwidth]{images/fig1_study_area_context_annotated.pdf}
-\caption{Regional geological context of the modelling frame: USGS permissive-tract outlines, mapped surficial lithology, compiled deposit and prospect locations, and tectonic domains after \citet{Daly2025}, which are shown for context only and are not used in the models. The six surficial-lithology classes are metasedimentary, silicic, metaigneous, alluvium-fluvial, alluvium-saline and water. Occurrence and tract data are from the USGS Central African Copperbelt assessment \citep{USGS2014CACB}, the structural compilation is from \citet{Selley2005}, and the lithology background is the Africa surficial lithology compilation \citep{SayreKabuchanga2015}}
+\caption{Regional geological context of the modelling frame: USGS permissive-tract outlines, mapped surficial lithology, compiled deposit and prospect locations, and tectonic domains after \citet{Daly2025}, which are shown for context and are not used in the primary model. The six surficial-lithology classes are metasedimentary, silicic, metaigneous, alluvium-fluvial, alluvium-saline and water. Occurrence and tract data are from the USGS Central African Copperbelt assessment \citep{USGS2014CACB}, the structural compilation is from \citet{Selley2005}, and the lithology background is the Africa surficial lithology compilation \citep{SayreKabuchanga2015}}
 \label{fig:study_area}
 \end{figure}
 
@@ -97,12 +98,12 @@ The response is the presence of a compiled occurrence record in a cell, not a co
 \subsection{Predictors}
 \label{sec:data}
 
-The model uses three regional predictors and cell area (Table~\ref{tab:data}). Several preparation steps were not recorded when the predictors were built. We reconstructed them from the source products and the prepared values (Online Resource~1, Section~S1).
+The model uses three regional predictors and cell area (Table~\ref{tab:data}). Online Resource~1, Section~S1 reports how each was checked against its source.
 
 \begin{table}[tbp]
 \centering
 \scriptsize
-\caption{Sources and preparation of the response, the predictors and cell area. Reconstruction details are in Online Resource~1, Section~S1.}
+\caption{Sources and preparation of the response, the predictors and cell area. Checks of each variable are in Online Resource~1, Section~S1.}
 \label{tab:data}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
 \toprule
@@ -125,10 +126,10 @@ Cell area & Grid clipped to the permissive tracts & Clipped area (km$^2$), used 
 The fault predictor is the distance from each cell centroid to the nearest line of a 120-line digitization of the regional structural compilation in Figure~1b of \citet{Selley2005}. The figure is a regional-scale compilation, and the digitized lines represent the major faults and shear zones at that scale. The distances are reproduced exactly from the digitized lines (Online Resource~1, Section~S1). The digitized lines are denser in the DRC than in the Zambian part of the frame. We return to this coverage difference in Section~\ref{sec:disc-predictors}.
 
 \paragraph{Distance to lithological contacts.}
-The lithology source is the Africa surficial lithology raster \citep{SayreKabuchanga2015}. It compiles twelve geology, soil and lithology databases and mixes bedrock with unconsolidated parent materials, so it is not a bedrock host-rock map. Six classes occur in the frame. Polygonizing the clipped raster and removing the outer tract boundary gives 259 internal contact lines. The predictor is the distance from each cell centroid to the nearest of these lines (minimum 11\,m, median 12.0\,km). The prepared table also contains a categorical lithology attribute. It is the class of a nearby contact line rather than the lithology of the cell, and in earlier tests it did not improve held-out prediction, so it is not used (Online Resource~1, Section~S1).
+The lithology source is the Africa surficial lithology raster \citep{SayreKabuchanga2015}. It compiles twelve geology, soil and lithology databases and mixes bedrock with unconsolidated parent materials, so it is not a bedrock host-rock map. Six classes occur in the frame. Polygonizing the clipped raster and removing the outer tract boundary gives 259 internal contact lines. The predictor is the distance from each cell centroid to the nearest of these lines (minimum 11\,m, median 12.0\,km). Lithology class is not used as a predictor. The class attribute of each cell in the modelling table was assigned in QGIS from the nearest contact line rather than from the lithology of the cell, and removing it from a model with the same sectors changed held-out scores negligibly (Online Resource~1, Section~S1).
 
 \paragraph{Bouguer gravity.}
-The gravity predictor is the 2 arc-minute World Gravity Map 2012 (WGM2012) complete Bouguer anomaly \citep{BGIWGM2012}, sampled at the grid node nearest each cell centroid without interpolation. The grid's own header names neither the product nor the datum; the product is identified from companion grids in the same distribution (Online Resource~1, Section~S1).
+The gravity predictor is the 2 arc-minute World Gravity Map 2012 (WGM2012) complete Bouguer anomaly \citep{BGIWGM2012}, sampled at the grid node nearest each cell centroid without interpolation. The grid file does not name its product; it is identified as WGM2012 from the companion grids distributed with it (Online Resource~1, Section~S1).
 
 \subsection{Sectors}
 \label{sec:sectors}
@@ -440,7 +441,7 @@ The gravity association was regional. Low Bouguer gravity marked positive cells 
 
 The fault-distance reversal in Sector~1 most likely reflects the coverage of the digitized fault layer rather than geology. The digitized lines are dense in the DRC and fewer in the Zambian part of the frame, where 36\% of cells lie beyond the training range of fault distance. In such a sector, positive cells can lie far from any mapped fault simply because the faults near them are not among the digitized lines. All nine positive cells of Sector~1 lie 44--98\,km from the nearest digitized fault line, far beyond most training cells (mean 13.5\,km). At such distances the fitted quadratic fault term turns upward again, so part of the Sector~1 ranking comes from extrapolating that curve. This is why ranking there depends so strongly on the squared terms. A predictor whose coverage differs between regions transfers poorly even if the underlying geological relationship holds everywhere.
 
-Earlier work on these data also tested whether letting the intercept or the predictor relationships vary between tectonic domains \citep{Daly2025} improves transfer. Domain-varying distance relationships did not improve held-out prediction, as fixed or as hierarchical effects. A domain-varying gravity relationship improved prediction only in a hierarchical model that had been suggested by the data, and not in a fixed-effect version (Online Resource~1, Section~S7). Adding geological domain structure therefore does not repair transfer in this frame. This is consistent with the decomposition, which locates most of the loss in the base rate rather than in the relationships.
+Before the transfer analysis was specified, we also tested whether letting the intercept or the predictor relationships vary between tectonic domains \citep{Daly2025} improves transfer. Domain-varying distance relationships did not improve held-out prediction, as fixed or as hierarchical effects. A domain-varying gravity relationship improved prediction only in a hierarchical model that had been suggested by the data, and not in a fixed-effect version (Online Resource~1, Section~S7). Adding geological domain structure therefore does not repair transfer in this frame. This is consistent with the decomposition, which locates most of the loss in the base rate rather than in the relationships.
 
 \subsection{Implications for validating prospectivity models}
 
@@ -477,7 +478,7 @@ For regional prospectivity work, the results support using transferred models fo
 \backmatter
 
 \bmhead{Supplementary information}
-Online Resource 1 (ESM\_1.pdf) describes the reconstruction of the predictors, the specification and its amendment, the full sector-to-sector transfer results, covariate shift, coefficients, model variants and alternative partitions, the earlier geological-domain models, and MCMC diagnostics (Sections S1--S8, Tables S1--S9).
+Online Resource 1, which follows the references, describes the checks of the predictors, the specification and its amendment, the full sector-to-sector transfer results, covariate shift, coefficients, model variants and alternative partitions, the geological-domain models, and MCMC diagnostics (Sections S1--S8, Tables S1--S9).
 
 \section*{Statements and Declarations}
 
@@ -493,5 +494,35 @@ Online Resource 1 (ESM\_1.pdf) describes the reconstruction of the predictors, t
 \end{itemize}
 
 \bibliography{references}
+
+% Online Resource 1. The journal's LaTeX submission route has no item type for
+% supplementary material, so it is appended here; supplementary.tex builds the
+% same text as a stand-alone ESM_1.pdf. The preprint attaches that PDF instead.
+\ifdefined\preprintmode
+\else
+\clearpage
+\setcounter{section}{0}
+\setcounter{table}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHsection}{S\arabic{section}}
+\renewcommand{\theHtable}{S\arabic{table}}
+% sn-jnl puts every table in a threeparttable, which breaks \resizebox; the
+% supplement tables use the plain float, set in the journal's table font.
+\renewenvironment{table}[1][]{\begin{tableorg}[#1]\let\small\tablebodyfont}{\end{tableorg}}
+\begin{center}
+{\Large\bfseries Online Resource 1\par}
+\medskip
+{\large Rankings Transfer but Base Rates Do Not: Leave-One-Sector-Out Evaluation of a Prospectivity Model along the Central African Copperbelt\par}
+\medskip
+\emph{Natural Resources Research}\par
+\medskip
+Van Mutundo Tasi\par
+{\small Independent researcher, Nairobi, Kenya\par
+Corresponding author: vanmutundo@gmail.com\quad ORCID \href{https://orcid.org/0009-0001-8512-6950}{0009-0001-8512-6950}\par}
+\end{center}
+\bigskip
+\input{online_resource_1_body.tex}
+\fi
 
 \end{document}
